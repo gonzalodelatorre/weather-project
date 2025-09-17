@@ -121,3 +121,59 @@ mvn test
 * The CLI currently supports **Tokyo, Osaka, and Kyoto**.
 * Ensure your API key is valid and the environment variable is set before running.
 * Handles HTTP errors gracefully and prints messages when the API is unavailable.
+
+##  Revision History
+* Date: 16/08/2025
+* Updates: by Gonzalo de Latorre
+* Details: First commit.
+
+## Basic Information
+
+| Item     | Type   | IN/OUT | Required | Details                                                                 |
+|----------|--------|--------|----------|-------------------------------------------------------------------------|
+| `--city` | String | IN     | Yes      | Name of the city for which the weather information is requested.       |
+| Output   | Console| OUT    | Yes      | Weather information (temperature, humidity, etc.) printed to console.  |
+
+---
+
+## Process Flow
+
+1. User executes the JAR with the parameter `--city <name>`.
+2. The CLI receives and validates the argument.
+3. The weather service (API or internal mock) is invoked.
+4. The response is parsed and formatted.
+5. Weather information is displayed in the console.
+
+
+## Processing Details
+
+- **Input validation**:
+  - Verify that `--city` is present.
+  - If missing, display an error message and exit with a non-zero code.
+
+- **Data retrieval**:
+  - Perform an HTTP GET call to the weather API (OpenWeatherMap).
+  - Response is received in JSON format.
+
+- **Parsing**:
+  - Extract fields: `temperature`, `humidity`, `description`.
+
+- **Output formatting**:
+  - Print information in a user-friendly format.
+  - Example:
+    ```
+    City: Tokyo
+    Temperature: 23.5°C
+    Humidity: 60%
+    ```
+
+---
+
+## 5. Internal Methods
+
+- `public static void main(String[] args)`
+  - Entry point, orchestrates the execution.
+
+- `private static WeatherData fetchWeather(String city)`
+  - Performs the HTTP call to the weather API and returns a `WeatherData` object.
+
